@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "simun.floating-bar",
+  "name": "Simun Floating Bar",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "Stock Omarchy 4.6 bar with a gap on every edge and rounded corners (bar.floatGap, bar.cornerRadius)",
+  "kinds": [
+    "bar"
+  ],
+  "entryPoints": {
+    "bar": "Bar.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.bar"
+  }
+}
