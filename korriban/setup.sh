@@ -95,9 +95,6 @@ done
 # APP CONFIGS -------------------------------------------------------------
 mkdir -p ~/.config/omarchy/hooks/theme-set.d
 
-# RADIOTRAY
-link "$CFG/radiotray-ng" ~/.config/radiotray-ng
-
 # ALACRITTY
 link "$CFG/alacritty/alacritty.toml" ~/.config/alacritty/alacritty.toml
 

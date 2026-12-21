@@ -10,7 +10,6 @@ set -eEo pipefail
 #   drako.floating-bar + drako.control  <- drako-floating-bar
 #   akshar.radio-atlas                  <- omarchy-radio-atlas
 PLUGINS=(
-  https://github.com/Jster80/drako-floating-bar
   https://github.com/AksharP5/omarchy-radio-atlas.git
   https://github.com/brdweb/omacalendar-widget.git
   https://github.com/huacnlee/omamail.git
