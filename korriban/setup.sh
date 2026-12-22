@@ -5,7 +5,7 @@
 set -eEo pipefail
 
 export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
-OMA="$DOTFILES/quattro/"
+OMA="$DOTFILES/korriban/"
 CFG="$OMA/config"
 FORCE=0
 [[ ${1:-} == "--force" ]] && FORCE=1
@@ -159,7 +159,7 @@ fi
 cp -f "$CFG/omarchy/shell.json" ~/.config/omarchy/shell.json
 echo "shell.json copied to ~/.config/omarchy/"
 
-link "$CFG/omarchy/scripts" "~/.config/omarchy/scripts" 
+link "$CFG/omarchy/scripts" ~/.config/omarchy/scripts
 
 # WIP -------------------------------------------------------------
 

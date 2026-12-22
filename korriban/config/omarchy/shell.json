@@ -5,7 +5,7 @@
     "centerAnchor": "omarchy.clock",
     "cornerRadius": 4,
     "floatGap": 4,
-    "id": "drako.floating-bar",
+    "id": "simun.floating-bar",
     "layout": {
       "center": [
         {
@@ -71,9 +71,6 @@
         },
         {
           "id": "omarchy.network"
-        },
-        {
-          "id": "drako.control"
         },
         {
           "id": "omarchy.weather"

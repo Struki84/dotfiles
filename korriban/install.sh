@@ -17,9 +17,9 @@ PLUGINS=(
   https://github.com/jankeesvw/omarchy-herdr
 )
 
+# solaar \
 # --- Official / OPR packages -------------------------------------------------
 omarchy pkg add \
-  # solaar \
   dbeaver \
   zsh \
   wget \
