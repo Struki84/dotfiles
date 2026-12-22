@@ -121,7 +121,7 @@ hl.config({
 -- Blur omarchy-shell layers (bar, menu, panels, notifications, OSD, dialogs).
 hl.layer_rule({
 	match = {
-		namespace = "^(omarchy-bar|omarchy-menu|omarchy-notifications|omarchy-osd|omarchy-keyboard-panel|omarchy-emojis|omarchy-clipboard|omarchy-polkit|omarchy-image-selector|omarchy-reminders|omarchy-network-qr)$",
+		namespace = "^(omarchy-bar|omarchy-menu|omarchy-notifications|omarchy-osd|omarchy-keyboard-panel|omarchy-emojis|omarchy-clipboard|omarchy-polkit|omarchy-image-selector|omarchy-reminders|omarchy-network-qr|omarchy-dock-apps)$",
 	},
 	blur = true,
 	blur_popups = true,
