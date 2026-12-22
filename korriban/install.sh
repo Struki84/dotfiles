@@ -7,7 +7,6 @@ set -eEo pipefail
 
 # --- Omarchy shell plugins (one git URL per line) -----------------------------
 # Plugin IDs referenced in config/omarchy/shell.json must come from this list.
-#   drako.floating-bar + drako.control  <- drako-floating-bar
 #   akshar.radio-atlas                  <- omarchy-radio-atlas
 PLUGINS=(
   https://github.com/AksharP5/omarchy-radio-atlas.git
