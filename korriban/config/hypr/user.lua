@@ -83,55 +83,24 @@ o.bind("ALT + CTRL + RETURN", "Ask agent", "omarchy-ask")
 --
 -- o.bind("SUPER + CTRL + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
+-- Border colors, blur and opacity come from the active Omarchy theme.
 hl.config({
 	general = {
 		gaps_in = 2,
 		gaps_out = 4,
 		border_size = 1,
 		resize_on_border = true,
-		col = {
-			active_border = "rgba(ffffff99)",
-		},
-	},
-	group = {
-		col = {
-			border_active = "rgba(ffffff99)",
-		},
 	},
 	decoration = {
 		rounding = 4,
 		-- active_opacity = 1.0,
 		-- inactive_opacity = 0.7,
 		fullscreen_opacity = 1,
-
-		blur = {
-			enabled = true,
-			size = 2,
-			passes = 3,
-			special = true,
-			brightness = 0.70,
-			contrast = 0.85,
-			-- popups = true,
-			-- popups_ignorealpha = 0.0,
-			ignore_opacity = true,
-		},
 	},
-})
-
--- Blur omarchy-shell layers (bar, menu, panels, notifications, OSD, dialogs).
-hl.layer_rule({
-	match = {
-		namespace = "^(omarchy-bar|omarchy-menu|omarchy-notifications|omarchy-osd|omarchy-keyboard-panel|omarchy-emojis|omarchy-clipboard|omarchy-polkit|omarchy-image-selector|omarchy-reminders|omarchy-network-qr|omarchy-dock-apps)$",
-	},
-	blur = true,
-	blur_popups = true,
-	ignore_alpha = 0.0,
 })
 
 -- WINDOW RULES ---------------------------------------------------------------
 -- https://wiki.hypr.land/Configuring/Basics/Window-Rules/
-o.window({ tag = "chromium-based-browser" }, { opacity = "0.90 0.85" })
-
 o.window("net.lutris.Lutris", {
 	float = true,
 	center = true,

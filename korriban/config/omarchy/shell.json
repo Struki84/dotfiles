@@ -5,7 +5,7 @@
     "centerAnchor": "omarchy.clock",
     "cornerRadius": 4,
     "floatGap": 4,
-    "id": "simun.floating-bar",
+    "id": "omarchy-frosted-glass-floating.bar",
     "layout": {
       "center": [
         {
@@ -76,6 +76,9 @@
           "id": "omarchy.weather"
         },
         {
+          "id": "omamail"
+        },
+        {
           "id": "org.omacalendar.widget",
           "format": "dddd dd MMM HH:mm",
           "showUpNext": false,
@@ -87,8 +90,8 @@
       ]
     },
     "position": "top",
-    "transparent": false,
-    "widthPercent": 100
+    "widthPercent": 100,
+    "background": "opaque"
   },
   "idle": {
     "lock": 2750,
@@ -96,7 +99,10 @@
   },
   "plugins": [
     {
-      "id": "simun.osd"
+      "id": "omarchy-frosted-glass.osd"
+    },
+    {
+      "id": "xn4m3d.ask"
     }
   ],
   "version": 1,
@@ -104,6 +110,20 @@
     "omarchy.osd"
   ],
   "cloneSourceRestores": [
-    "simun.osd"
-  ]
+    "omarchy-frosted-glass.osd"
+  ],
+  "dock": {
+    "position": "bottom",
+    "background": "auto",
+    "pinned": [
+      "com.thisisgm.flea",
+      "omarchy-browser",
+      "omarchy-terminal",
+      "omarchy-agent",
+      "omacalc",
+      "omawrite",
+      "cliamp",
+      "Game Vibes"
+    ]
+  }
 }

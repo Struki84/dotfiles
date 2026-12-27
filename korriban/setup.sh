@@ -1,14 +1,11 @@
 #!/bin/bash
 # Personal Omarchy 4 setup. Idempotent: safe to re-run after pulling dotfiles.
-#   ./setup.sh            normal run
-#   ./setup.sh --force    also overwrite ~/.config/omarchy/shell.json from the repo
+# Overwrites ~/.config/omarchy/shell.json, so make bar changes in the repo.
 set -eEo pipefail
 
 export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 OMA="$DOTFILES/korriban/"
 CFG="$OMA/config"
-FORCE=0
-[[ ${1:-} == "--force" ]] && FORCE=1
 
 # safe symlink: back up an existing real file/dir once, then link
 # make sure to create a destination if doesn't exist
@@ -101,6 +98,22 @@ link "$CFG/alacritty/alacritty.toml" ~/.config/alacritty/alacritty.toml
 # VESKTOP (discord client)
 link "$CFG/vesktop/themes" ~/.config/vesktop/themes
 
+VENCORD_SETTINGS=~/.config/vesktop/settings/settings.json
+mkdir -p "$(dirname "$VENCORD_SETTINGS")"
+[ -s "$VENCORD_SETTINGS" ] || echo '{}' >"$VENCORD_SETTINGS"
+if jq '.enabledThemes = ["system24-frosted-glass.theme.css"] | .transparent = true' \
+  "$VENCORD_SETTINGS" >"$VENCORD_SETTINGS.new"; then
+  mv "$VENCORD_SETTINGS.new" "$VENCORD_SETTINGS"
+else
+  rm -f "$VENCORD_SETTINGS.new"
+  echo "⚠ could not turn on the Vesktop theme, do it in Vencord's settings"
+fi
+
+# OMACALENDAR (theme colors with a see-through background)
+link "$CFG/environment.d/omacalendar.conf" ~/.config/environment.d/omacalendar.conf
+link "$CFG/omarchy/hooks/theme-set.d/omacalendar-user.sh" \
+  ~/.config/omarchy/hooks/theme-set.d/omacalendar-user.sh
+
 # RSLSYNC
 link "$CFG/rslsync" ~/.config/rslsync
 
@@ -142,7 +155,10 @@ link "$CFG/hypr/user.lua" ~/.config/hypr/user.lua
 ensure_line 'require("hypr.user")' ~/.config/hypr/hyprland.lua
 
 # OMARCHY SHELL -------------------------------------------------------------
-link "$CFG/omarchy/shell.toml" ~/.config/omarchy/shell.toml
+# Left over from before the frosted glass theme had its own repos. shell.toml
+# would override every theme.
+[ -L ~/.config/omarchy/shell.toml ] && rm ~/.config/omarchy/shell.toml
+rm -rf ~/.config/omarchy/plugins/simun.floating-bar ~/.config/omarchy/plugins/simun.osd
 
 if [ -d "$CFG/omarchy/plugins" ]; then
   mkdir -p ~/.config/omarchy/plugins
@@ -154,6 +170,32 @@ if [ -d "$CFG/omarchy/plugins" ]; then
     echo "plugin copied: $name"
   done
 fi
+
+# FROSTED GLASS THEME -------------------------------------------------------------
+# Installs the theme, its Catppuccin variant, the floating bar, the OSD and Flea.
+# Runs before shell.json is copied, because it changes that file too.
+THEMES=~/.config/omarchy/themes
+THEME_REPO=https://raw.githubusercontent.com/Struki84/omarchy-frosted-glass-theme/HEAD
+use_theme="frosted-glass"
+
+# Running this again keeps the theme you were using.
+if [ -d "$THEMES/frosted-glass-catppuccin" ]; then
+  use_theme=$(cat ~/.local/state/omarchy/current/theme.name 2>/dev/null || echo "frosted-glass")
+fi
+for theme in frosted-glass frosted-glass-catppuccin; do
+  [ -d "$THEMES/$theme/.git" ] || continue
+  git -C "$THEMES/$theme" pull --ff-only --quiet || echo "⚠ could not update the $theme theme"
+done
+
+omarchy-shell -q shell rescanPlugins || true
+if [ -f "$THEMES/frosted-glass/setup.sh" ]; then
+  bash "$THEMES/frosted-glass/setup.sh" --flea --catppuccin || echo "⚠ frosted glass setup failed — continuing"
+else
+  bash <(curl -fsSL "$THEME_REPO/setup.sh") --flea --catppuccin || echo "⚠ frosted glass setup failed — continuing"
+fi
+
+# --catppuccin installs the variant but also switches to it.
+omarchy theme set "$use_theme" || true
 
 [ -e ~/.config/omarchy/shell.json ] && [ ! -e ~/.config/omarchy/shell.json.bak ] && cp ~/.config/omarchy/shell.json ~/.config/omarchy/shell.json.bak
 cp -f "$CFG/omarchy/shell.json" ~/.config/omarchy/shell.json
@@ -183,7 +225,9 @@ link "$CFG/omarchy/hooks/theme-set.d/gtk-user.sh" \
 bash "$CFG/omarchy/hooks/theme-set.d/gtk-user.sh" || true
 
 # for setting global editor
-echo -e 'EDITOR=nvim\nVISUAL=nvim' | sudo tee -a /etc/environment
+for line in EDITOR=nvim VISUAL=nvim; do
+  grep -qxF "$line" /etc/environment || echo "$line" | sudo tee -a /etc/environment >/dev/null
+done
 
 # APPLY -------------------------------------------------------------
 if command -v hyprctl >/dev/null && [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
@@ -193,4 +237,4 @@ if command -v omarchy-restart-shell >/dev/null && [ -n "${WAYLAND_DISPLAY:-}" ];
   omarchy restart shell || true
 fi
 
-echo "Setup complete."
+echo "Setup complete. Reboot once after the first run, so OmaCalendar picks up its colors."

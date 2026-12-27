@@ -120,6 +120,18 @@ else
   echo "omarchy-plugin-add not found — skipping shell plugins"
 fi
 
+# Open the calendar under its place in the bar instead of in the middle.
+OMACALENDAR_PANEL=~/.config/omarchy/plugins/org.omacalendar.widget/Panel.qml
+if [ -f "$OMACALENDAR_PANEL" ]; then
+  sed -i 's/centerOnBar: true/centerOnBar: false/' "$OMACALENDAR_PANEL"
+fi
+
+# omarchy-ask ships its command inside the plugin.
+if [ -d ~/.config/omarchy/plugins/xn4m3d.ask/bin ]; then
+  mkdir -p ~/.local/bin
+  ln -sf ~/.config/omarchy/plugins/xn4m3d.ask/bin/omarchy-ask* ~/.local/bin/
+fi
+
 # --- Remove Omarchy default apps I don't use ---------------------------------
 # Native packages. omarchy pkg drop == omarchy-pkg-drop -> pacman -Rns.
 # Idempotent: it checks `pacman -Q` first and silently skips anything not installed.
