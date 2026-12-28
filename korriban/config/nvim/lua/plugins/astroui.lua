@@ -35,8 +35,34 @@ local function theme_colors()
 end
 
 -- Themes without their own colorscheme get aether, filled with the theme's colors.
-local function setup_aether(theme)
+local function setup_aether(theme, name)
   require("aether").setup {
+    on_highlights = function(highlights, colors)
+      -- Mode colors in the statusline.
+      highlights.HeirlineNormal = { bg = colors.blue }
+      highlights.HeirlineInsert = { bg = colors.green }
+      highlights.HeirlineVisual = { bg = colors.bright_magenta or colors.magenta }
+      highlights.HeirlineReplace = { bg = colors.red }
+      highlights.HeirlineCommand = { bg = colors.orange }
+      highlights.HeirlineTerminal = { bg = colors.cyan }
+
+      if name ~= "frosted-glass" then return end
+
+      -- White variables and ice cyan types.
+      for _, group in ipairs {
+        "Identifier",
+        "@property",
+        "@variable.member",
+        "@variable.parameter",
+        "@lsp.type.property",
+        "@lsp.type.parameter",
+      } do
+        highlights[group] = { fg = colors.fg }
+      end
+      for _, group in ipairs { "Type", "Typedef", "Structure", "@type.builtin" } do
+        highlights[group] = { fg = colors.bright_cyan, bold = true }
+      end
+    end,
     colors = {
       bg = theme.background,
       dark_bg = theme.dark_background,
@@ -83,7 +109,7 @@ local function omarchy_colorscheme()
 
   if colorscheme == "aether" then
     if not theme.background then return "catppuccin-nvim" end
-    setup_aether(theme)
+    setup_aether(theme, name)
   end
   return colorscheme
 end

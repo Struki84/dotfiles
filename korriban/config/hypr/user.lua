@@ -21,6 +21,7 @@ o.launch_on_start("1password")
 
 -- Launcher
 o.bind("ALT + SPACE", "Launcher", "omarchy-menu")
+hl.unbind("SUPER + SPACE")
 
 -- Workspace navigation on the home row.
 for index, key in ipairs({ "A", "S", "D", "F" }) do

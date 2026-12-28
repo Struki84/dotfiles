@@ -4,14 +4,22 @@ alias lst="eza -TL 2 --icons --group-directories-first"
 alias lsa="eza -al --icons --group-directories-first"
 alias lsd="eza -D"
 
-alias eng="~/Engineering/"
-alias pro="~/Engineering/Projects/"
-alias libs="~/Engineering/Libraries/"
-alias sb="~/Engineering/Sandbox"
-alias web="~/Engineering/WebSites/"
-alias asai="~/Engineering/Projects/ASAI/SourceCode"
-alias clipt="~/Engineering/Libraries/clipt/"
-alias dot="~/.dotfiles"
+# Folder shortcuts: "pro" goes to the folder, "pro ASAI/Sou<TAB>" goes further in.
+typeset -gA folder_shortcuts=(
+  eng   ~/Engineering
+  pro   ~/Engineering/Projects
+  libs  ~/Engineering/Libraries
+  sb    ~/Engineering/Sandbox
+  web   ~/Engineering/WebSites
+  asai  ~/Engineering/Projects/ASAI/SourceCode
+  clipt ~/Engineering/Libraries/clipt
+  dot   ~/.dotfiles
+)
+
+unalias ${(k)folder_shortcuts} 2>/dev/null
+function ${(k)folder_shortcuts}() { cd "${folder_shortcuts[$0]}/$1" }
+function _folder_shortcut() { _path_files -/ -W "${folder_shortcuts[$service]}" }
+compdef _folder_shortcut ${(k)folder_shortcuts}
 
 alias lg="lazygit"
 
