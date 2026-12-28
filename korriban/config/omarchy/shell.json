@@ -85,7 +85,7 @@
           "showCountdown": false
         },
         {
-          "id": "omarchy.menu"
+          "id": "omarchy-frosted-glass.menu"
         }
       ]
     },
@@ -107,10 +107,12 @@
   ],
   "version": 1,
   "disabledPlugins": [
-    "omarchy.osd"
+    "omarchy.osd",
+    "omarchy.menu"
   ],
   "cloneSourceRestores": [
-    "omarchy-frosted-glass.osd"
+    "omarchy-frosted-glass.osd",
+    "omarchy-frosted-glass.menu"
   ],
   "dock": {
     "position": "bottom",
