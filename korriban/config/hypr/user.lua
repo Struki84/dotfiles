@@ -11,6 +11,9 @@ local home = os.getenv("HOME")
 hl.env("OMARCHY_SCREENSHOT_DIR", home .. "/Pictures/Screenshots")
 hl.env("OMARCHY_SCREENRECORD_DIR", home .. "/Videos/ScreenRecordings")
 
+-- GTK 4.24 tells Hyprland not to blur its windows. This leaves it to Hyprland again.
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1", true)
+
 -- AUTOSTART ------------------------------------------------------------------
 
 o.launch_on_start("torrent-sentry")
@@ -118,3 +121,5 @@ o.window({ title = "Battle.net" }, {
 -- hyprctl monitors all
 
 hl.monitor({ output = "DP-1", mode = "3440x1440@180", position = "0x0", scale = 1 })
+
+o.window("dev.huacnlee.omamail", { tag = "+chromium-based-browser" })
