@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap");
+
 /*
  * system24 for Beeper Desktop 4.x
  * TUI-style theme. Look and default colors from refact0r/system24
@@ -13,33 +15,35 @@ html:root {
   /* text */
   --tui-font: "DM Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
   --tui-font-size: 13px;
-  --tui-letter-spacing: -0.03em;
+  --tui-font-weight: 300;    /* 300 light like Vesktop, 400 normal */
+  --tui-letter-spacing: -0.05ch;
 
-  /* The two flat background colors. Plain hex on purpose: these exact
-     values are what a Hyprland color-key plugin can match. If Beeper ever
-     gets a transparent window, use e.g. transparent and rgb(0 0 0 / 0.6). */
-  --tui-window: #0d0d0d;     /* gaps between panels */
+  /* Solid on purpose: Beeper can't open a see-through window, so Hyprland
+     fades the whole window. The greys below are brighter than in the Vesktop
+     theme to make up for that. */
+  --tui-window: #000000;     /* gaps between panels */
   --tui-panel: #000000;      /* inside the panels */
 
   /* panels */
   --tui-border-width: 2px;
-  --tui-inset: 5px;          /* space around each frame */
-  --tui-label-size: 13px;
+  --tui-gap: 16px;           /* between the boxes, and around all of them */
+  --tui-inner-gap: 8px;      /* between the input box and the chat frame */
+  --tui-label-size: 15px;
 
   /* text colors */
   --text-1: #ffffff;         /* bright */
-  --text-2: #f2f2f2;         /* titles, your messages */
-  --text-3: #d6d6d6;         /* normal */
-  --text-4: #9a9a9a;         /* chat names, icons, labels */
-  --text-5: #808080;         /* timestamps */
+  --text-2: #ffffff;         /* titles, your messages */
+  --text-3: #f2f2f2;         /* normal */
+  --text-4: #d0d0d0;         /* chat names, icons, labels */
+  --text-5: #b0b0b0;         /* timestamps */
 
   /* backgrounds of things that sit on top of the panels */
   --bg-1: #2a2a2a;
   --bg-2: #1a1a1a;
   --bg-3: #141414;
   --bg-4: #0a0a0a;           /* menus, popups */
-  --hover: rgb(255 255 255 / 0.05);
-  --active: rgb(255 255 255 / 0.1);
+  --hover: rgb(255 255 255 / 0.08);
+  --active: rgb(255 255 255 / 0.16);
 
   /* accents: white, like the Vesktop setup */
   --accent: #ffffff;
@@ -53,9 +57,7 @@ html:root {
   --tui-border-hover: #ffffff;
 
   /* derived, no need to edit */
-  --tui-frame-top: calc(var(--tui-label-size) * 0.75);
-  --tui-pad: calc(var(--tui-inset) + var(--tui-border-width) + 2px);
-  --tui-pad-top: calc(var(--tui-frame-top) + var(--tui-label-size) * 0.75);
+  --tui-half-gap: calc(var(--tui-gap) / 2);
 }
 
 /* ─────────────────────── Beeper color tokens ─────────────────────── */
@@ -234,6 +236,7 @@ input,
 textarea,
 [contenteditable="true"] {
   font-family: var(--tui-font) !important;
+  font-weight: var(--tui-font-weight);
   letter-spacing: var(--tui-letter-spacing);
 }
 
@@ -283,25 +286,47 @@ body > div:has(.right-wrapper),
 .threads,
 .right-wrapper,
 .ComposeMessage-module__wrapper {
+  /* where each frame sits inside its panel */
+  --frame-top: var(--tui-gap);
+  --frame-right: var(--tui-half-gap);
+  --frame-bottom: var(--tui-gap);
+  --frame-left: var(--tui-half-gap);
+  --frame-inner: calc(var(--tui-border-width) + 4px);
+
   position: relative !important;
   box-sizing: border-box !important;
   border: 0 !important;
   box-shadow: none !important;
-  padding: var(--tui-pad-top) var(--tui-pad) var(--tui-pad) !important;
+  padding: calc(var(--frame-top) + var(--tui-label-size) * 0.75)
+    calc(var(--frame-right) + var(--frame-inner))
+    calc(var(--frame-bottom) + var(--frame-inner))
+    calc(var(--frame-left) + var(--frame-inner)) !important;
+}
+
+/* full gap at the window's edges */
+.account-switcher {
+  --frame-left: var(--tui-gap);
+}
+.right-wrapper {
+  --frame-right: var(--tui-gap);
 }
 
 .account-switcher,
 .threads,
 .right-wrapper {
   background: linear-gradient(var(--tui-panel) 0 0) no-repeat
-    var(--tui-inset) var(--tui-frame-top) /
-    calc(100% - 2 * var(--tui-inset))
-    calc(100% - var(--tui-frame-top) - var(--tui-inset)) !important;
+    var(--frame-left) var(--frame-top) /
+    calc(100% - var(--frame-left) - var(--frame-right))
+    calc(100% - var(--frame-top) - var(--frame-bottom)) !important;
 }
 
 .ComposeMessage-module__wrapper {
+  --frame-top: calc(var(--tui-label-size) * 0.75);
+  --frame-right: var(--tui-inner-gap);
+  --frame-bottom: var(--tui-inner-gap);
+  --frame-left: var(--tui-inner-gap);
+  --frame-inner: calc(var(--tui-border-width) + 8px);
   background: transparent !important;
-  padding: var(--tui-pad-top) 14px 12px !important;
 }
 
 .account-switcher::before,
@@ -311,7 +336,7 @@ body > div:has(.right-wrapper),
   content: "" !important;
   display: block !important;
   position: absolute !important;
-  inset: var(--tui-frame-top) var(--tui-inset) var(--tui-inset) !important;
+  inset: var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left) !important;
   width: auto !important;
   height: auto !important;
   z-index: 60 !important;
@@ -336,8 +361,8 @@ body > div:has(.right-wrapper),
   content: var(--tui-label) !important;
   display: block !important;
   position: absolute !important;
-  inset: calc(var(--tui-frame-top) + var(--tui-border-width) / 2 - var(--tui-label-size) / 2)
-    auto auto calc(var(--tui-inset) + 10px) !important;
+  inset: calc(var(--frame-top) + var(--tui-border-width) / 2 - var(--tui-label-size) / 2)
+    auto auto calc(var(--frame-left) + 10px) !important;
   width: auto !important;
   height: auto !important;
   z-index: 61 !important;
@@ -396,7 +421,7 @@ body > div:has(.right-wrapper),
 }
 
 html:root body {
-  --account-switcher-width: 64px;
+  --account-switcher-width: calc(var(--tui-gap) * 1.5 + 54px);
 }
 
 /* ─────────────────────────────── nav ─────────────────────────────── */
