@@ -39,13 +39,17 @@ end
 
 -- Launch-or-focus main apps.
 o.bind("ALT + 1", "Brave", { focus = "Brave-browser", launch = "brave" })
-o.bind("ALT + 2", "Terminal", { focus = "Alacritty", launch = "alacritty" })
+o.bind(
+	"ALT + 2",
+	"Tmux",
+	{ focus = "^korriban(?=:)", launch = "alacritty -e bash -c 'tmux attach || tmux new -s Dev'" }
+)
 -- o.bind(
 -- 	"SUPER + 2",
 -- 	"Terminal",
 -- 	{ focus = "Alacritty", launch = "omarchy-launch-terminal bash -c 'tmux attach || tmux new -s Dev'" }
 -- )
-o.bind("ALT + 3", "Ferdium", { focus = "Vesktop", launch = "vesktop" })
+o.bind("ALT + 3", "Vesktop", { focus = "Vesktop", launch = "vesktop" })
 o.bind("ALT + 4", "Notion", { focus = "Notion", launch = "notion-app" })
 
 -- Close window.
@@ -54,7 +58,7 @@ o.bind("ALT + Q", "Close window", hl.dsp.window.close())
 -- Terminal opens straight into tmux.
 hl.unbind("SUPER + RETURN")
 hl.unbind("SUPER + ALT + RETURN")
-o.bind("SUPER + RETURN", "Tmux", "omarchy-launch-terminal bash -c 'tmux attach || tmux new -s Dev'")
+o.bind("ALT + RETURN", "Terminal", o.launch_terminal())
 
 o.bind("ALT + CTRL + RETURN", "Ask agent", "omarchy-ask")
 

@@ -76,9 +76,6 @@
           "id": "omarchy.weather"
         },
         {
-          "id": "omamail"
-        },
-        {
           "id": "org.omacalendar.widget",
           "format": "dddd dd MMM HH:mm",
           "showUpNext": false,

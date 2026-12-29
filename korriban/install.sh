@@ -11,7 +11,6 @@ set -eEo pipefail
 PLUGINS=(
   https://github.com/AksharP5/omarchy-radio-atlas.git
   https://github.com/brdweb/omacalendar-widget.git
-  https://github.com/huacnlee/omamail.git
   https://github.com/Xn4m3d/omarchy-ask
   https://github.com/jankeesvw/omarchy-herdr
 )
@@ -30,7 +29,6 @@ omarchy pkg add \
 # Note: plex-desktop's PKGBUILD pulls a .deb from Plex that has been flaky;
 # if it fails to build, that's an upstream source issue, not the script.
 # thunderbird-bin \
-# flat-remix-gtk \
 omarchy pkg aur add \
   ferdium-bin \
   notion-app-electron \
@@ -41,6 +39,7 @@ omarchy pkg aur add \
   1password-cli \
   1password \
   alacritty \
+  flat-remix-gtk \
   || echo "⚠ AUR packages: some failed — continuing"
 
 omarchy pkg aur add plex-desktop || echo "⚠ plex-desktop build failed (flaky upstream .deb) — install manually"
@@ -131,6 +130,11 @@ if [ -d ~/.config/omarchy/plugins/xn4m3d.ask/bin ]; then
   mkdir -p ~/.local/bin
   ln -sf ~/.config/omarchy/plugins/xn4m3d.ask/bin/omarchy-ask* ~/.local/bin/
 fi
+
+# --- Omamail app (updates itself, so it is only installed once) --------------
+[ -x ~/.local/bin/omamail-app ] ||
+  curl -fsSL https://huacnlee.github.io/omamail/install.sh | sh ||
+  echo "⚠ omamail install failed — continuing"
 
 # --- Remove Omarchy default apps I don't use ---------------------------------
 # Native packages. omarchy pkg drop == omarchy-pkg-drop -> pacman -Rns.

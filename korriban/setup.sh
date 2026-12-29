@@ -220,8 +220,6 @@ cp "$OMA/applications/hidden/winetricks.desktop" ~/.local/share/applications/hid
 update-desktop-database ~/.local/share/applications
 
 # --- Styling GTK ui and icons ----------------------------------------------
-mkdir -p ~/.local/share/icons
-tar --warning=no-unknown-keyword -xzf "$OMA/icons/Vivid-Glassy-Dark-Icons.tar.gz" -C ~/.local/share/icons/
 
 link "$CFG/omarchy/hooks/theme-set.d/gtk-user.sh" \
   ~/.config/omarchy/hooks/theme-set.d/gtk-user.sh
