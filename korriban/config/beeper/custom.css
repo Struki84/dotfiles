@@ -19,31 +19,34 @@ html:root {
   --tui-letter-spacing: -0.05ch;
 
   /* Solid on purpose: Beeper can't open a see-through window, so Hyprland
-     fades the whole window. The greys below are brighter than in the Vesktop
-     theme to make up for that. */
-  --tui-window: #000000;     /* gaps between panels */
-  --tui-panel: #000000;      /* inside the panels */
+     fades the whole window. The colors below are picked so that, faded to
+     0.75, they look like the ones in the Vesktop theme. */
+  --tui-window: #2a2e33;     /* under and between the panels: the blurred wallpaper's color */
+  --tui-panel: #08090a;      /* inside the panels */
 
   /* panels */
   --tui-border-width: 2px;
   --tui-gap: 16px;           /* between the boxes, and around all of them */
   --tui-inner-gap: 8px;      /* between the input box and the chat frame */
   --tui-label-size: 15px;
+  --tui-nav-width: 76px;     /* same as Vesktop's server list */
+  --tui-nav-padding: 12px;
+  --tui-message-padding: 8px 14px;
 
   /* text colors */
   --text-1: #ffffff;         /* bright */
   --text-2: #ffffff;         /* titles, your messages */
-  --text-3: #f2f2f2;         /* normal */
-  --text-4: #d0d0d0;         /* chat names, icons, labels */
-  --text-5: #b0b0b0;         /* timestamps */
+  --text-3: #ffffff;         /* normal */
+  --text-4: #bfbfbf;         /* chat names, icons, labels */
+  --text-5: #808080;         /* timestamps */
 
   /* backgrounds of things that sit on top of the panels */
   --bg-1: #2a2a2a;
   --bg-2: #1a1a1a;
   --bg-3: #141414;
   --bg-4: #0a0a0a;           /* menus, popups */
-  --hover: rgb(255 255 255 / 0.08);
-  --active: rgb(255 255 255 / 0.16);
+  --hover: rgb(255 255 255 / 0.065);
+  --active: rgb(255 255 255 / 0.13);
 
   /* accents: white, like the Vesktop setup */
   --accent: #ffffff;
@@ -53,7 +56,7 @@ html:root {
   --yellow: #d6d6d6;
 
   /* borders */
-  --tui-border: #2a2a2a;
+  --tui-border: #292929;
   --tui-border-hover: #ffffff;
 
   /* derived, no need to edit */
@@ -306,6 +309,7 @@ body > div:has(.right-wrapper),
 /* full gap at the window's edges */
 .account-switcher {
   --frame-left: var(--tui-gap);
+  --frame-inner: calc(var(--tui-border-width) + var(--tui-nav-padding));
 }
 .right-wrapper {
   --frame-right: var(--tui-gap);
@@ -326,7 +330,8 @@ body > div:has(.right-wrapper),
   --frame-bottom: var(--tui-inner-gap);
   --frame-left: var(--tui-inner-gap);
   --frame-inner: calc(var(--tui-border-width) + 8px);
-  background: transparent !important;
+  /* solid, because messages scroll underneath it */
+  background: var(--tui-panel) !important;
 }
 
 .account-switcher::before,
@@ -420,8 +425,14 @@ body > div:has(.right-wrapper),
   --frame-gap-double: 0px !important;
 }
 
+html:root,
 html:root body {
-  --account-switcher-width: calc(var(--tui-gap) * 1.5 + 54px);
+  --account-switcher-width: calc(var(--tui-gap) * 1.5 + var(--tui-nav-width)) !important;
+}
+.account-switcher {
+  flex-shrink: 0 !important;
+  width: var(--account-switcher-width) !important;
+  min-width: var(--account-switcher-width) !important;
 }
 
 /* ─────────────────────────────── nav ─────────────────────────────── */
@@ -569,7 +580,7 @@ html:root body {
   box-shadow: none !important;
   border: 0 !important;
   border-left: 2px solid var(--tui-border) !important;
-  padding: 2px 10px !important;
+  padding: var(--tui-message-padding) !important;
 }
 
 .message-container.is-sender .message-contents {

@@ -98,7 +98,7 @@ body {
     --bg-1: #2a2a2a; /* dark buttons when clicked */
     --bg-2: #1a1a1a; /* dark buttons */
     --bg-3: rgba(255, 255, 255, 0.05); /* spacing, secondary elements */
-    --bg-4: rgba(0, 0, 0, 0.6); /* main background color */
+    --bg-4: rgba(0, 0, 0, var(--glass-opacity, 0.6)); /* main background color, opacity set by the vesktop-user.sh hook */
     --hover: rgba(255, 255, 255, 0.05); /* channels and buttons when hovered */
     --active: rgba(255, 255, 255, 0.1); /* channels and buttons when clicked or selected */
     --active-2: rgba(255, 255, 255, 0.15); /* extra state for transparent buttons */

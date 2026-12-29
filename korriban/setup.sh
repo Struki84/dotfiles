@@ -101,7 +101,7 @@ link "$CFG/vesktop/themes" ~/.config/vesktop/themes
 VENCORD_SETTINGS=~/.config/vesktop/settings/settings.json
 mkdir -p "$(dirname "$VENCORD_SETTINGS")"
 [ -s "$VENCORD_SETTINGS" ] || echo '{}' >"$VENCORD_SETTINGS"
-if jq '.enabledThemes = ["system24-frosted-glass.theme.css"] | .transparent = true' \
+if jq '.enabledThemes = ["system24-frosted-glass.theme.css"] | .transparent = true | .useQuickCss = true' \
   "$VENCORD_SETTINGS" >"$VENCORD_SETTINGS.new"; then
   mv "$VENCORD_SETTINGS.new" "$VENCORD_SETTINGS"
 else
@@ -109,8 +109,12 @@ else
   echo "⚠ could not turn on the Vesktop theme, do it in Vencord's settings"
 fi
 
+link "$CFG/omarchy/hooks/theme-set.d/vesktop-user.sh" \
+  ~/.config/omarchy/hooks/theme-set.d/vesktop-user.sh
+
 # BEEPER
-link "$CFG/beeper/custom.css" ~/.config/BeeperTexts/custom.css
+mkdir -p ~/.config/BeeperTexts
+cp --remove-destination "$CFG/beeper/custom.css" ~/.config/BeeperTexts/custom.css
 
 # OMACALENDAR (theme colors with a see-through background)
 link "$CFG/environment.d/omacalendar.conf" ~/.config/environment.d/omacalendar.conf
@@ -224,6 +228,13 @@ update-desktop-database ~/.local/share/applications
 link "$CFG/omarchy/hooks/theme-set.d/gtk-user.sh" \
   ~/.config/omarchy/hooks/theme-set.d/gtk-user.sh
 bash "$CFG/omarchy/hooks/theme-set.d/gtk-user.sh" || true
+
+# GTK4 apps such as Disks ignore the GTK theme setting and read this folder
+GTK4_THEME=/usr/share/themes/Flat-Remix-GTK-Blue-Darkest/libadwaita
+if [ -d "$GTK4_THEME" ]; then
+  link "$GTK4_THEME/assets" ~/.config/gtk-4.0/assets
+  link "$GTK4_THEME/gtk.css" ~/.config/gtk-4.0/gtk.css
+fi
 
 # for setting global editor
 for line in EDITOR=nvim VISUAL=nvim; do
