@@ -109,6 +109,9 @@ else
   echo "⚠ could not turn on the Vesktop theme, do it in Vencord's settings"
 fi
 
+# BEEPER
+link "$CFG/beeper/custom.css" ~/.config/BeeperTexts/custom.css
+
 # OMACALENDAR (theme colors with a see-through background)
 link "$CFG/environment.d/omacalendar.conf" ~/.config/environment.d/omacalendar.conf
 link "$CFG/omarchy/hooks/theme-set.d/omacalendar-user.sh" \

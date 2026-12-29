@@ -1,0 +1,772 @@
+/*
+ * system24 for Beeper Desktop 4.x
+ * TUI-style theme. Look and default colors from refact0r/system24
+ * (https://github.com/refact0r/system24), CSS written for Beeper.
+ *
+ * Install: Settings > Appearance > Custom CSS > open file, paste, Reload CSS.
+ * Set Beeper itself to dark mode.
+ */
+
+/* ───────────────────────────── options ───────────────────────────── */
+
+html:root {
+  /* text */
+  --tui-font: "DM Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  --tui-font-size: 13px;
+  --tui-letter-spacing: -0.03em;
+
+  /* The two flat background colors. Plain hex on purpose: these exact
+     values are what a Hyprland color-key plugin can match. If Beeper ever
+     gets a transparent window, use e.g. transparent and rgb(0 0 0 / 0.6). */
+  --tui-window: #0d0d0d;     /* gaps between panels */
+  --tui-panel: #000000;      /* inside the panels */
+
+  /* panels */
+  --tui-border-width: 2px;
+  --tui-inset: 5px;          /* space around each frame */
+  --tui-label-size: 13px;
+
+  /* text colors */
+  --text-1: #ffffff;         /* bright */
+  --text-2: #f2f2f2;         /* titles, your messages */
+  --text-3: #d6d6d6;         /* normal */
+  --text-4: #9a9a9a;         /* chat names, icons, labels */
+  --text-5: #808080;         /* timestamps */
+
+  /* backgrounds of things that sit on top of the panels */
+  --bg-1: #2a2a2a;
+  --bg-2: #1a1a1a;
+  --bg-3: #141414;
+  --bg-4: #0a0a0a;           /* menus, popups */
+  --hover: rgb(255 255 255 / 0.05);
+  --active: rgb(255 255 255 / 0.1);
+
+  /* accents: white, like the Vesktop setup */
+  --accent: #ffffff;
+  --accent-text: #ffffff;
+  --red: #ff5555;
+  --green: #b0b0b0;
+  --yellow: #d6d6d6;
+
+  /* borders */
+  --tui-border: #2a2a2a;
+  --tui-border-hover: #ffffff;
+
+  /* derived, no need to edit */
+  --tui-frame-top: calc(var(--tui-label-size) * 0.75);
+  --tui-pad: calc(var(--tui-inset) + var(--tui-border-width) + 2px);
+  --tui-pad-top: calc(var(--tui-frame-top) + var(--tui-label-size) * 0.75);
+}
+
+/* ─────────────────────── Beeper color tokens ─────────────────────── */
+
+html:root,
+html:root body.theme-monochrome,
+html:root body.theme-rich,
+html:root body.theme-rich[data-theme-color] {
+  color-scheme: dark !important;
+  --font-family: var(--tui-font) !important;
+
+  --color-bg: var(--bg-4) !important;
+  --color-fg: var(--text-3) !important;
+  --color-primary: var(--accent) !important;
+  --color-brand: var(--accent) !important;
+  --color-from: var(--accent) !important;
+  --color-to: var(--accent) !important;
+  --gradient-brand: var(--accent) !important;
+  --theme-background-gradient: none !important;
+  --theme-bg: none !important;
+
+  /* panes are drawn by the panels below */
+  --left-pane-bg: transparent !important;
+  --right-pane-bg: transparent !important;
+  --color-background-sidebar: transparent !important;
+  --color-background-app: transparent !important;
+  --color-background-header-right: transparent !important;
+
+  /* anything floating stays solid so it is readable */
+  --color-background-sidebar-opaque: var(--bg-4) !important;
+  --color-background-header-right-opaque: var(--bg-4) !important;
+  --color-background-app-weak: var(--hover) !important;
+  --color-background-elevated: var(--bg-3) !important;
+  --color-background-elevated-hover: var(--bg-2) !important;
+  --color-background-grouped: var(--hover) !important;
+  --color-background-grouped-weak: transparent !important;
+  --color-background-object: var(--bg-3) !important;
+  --color-background-input: var(--hover) !important;
+  --color-background-menu: var(--bg-4) !important;
+  --color-background-menu-opaque: var(--bg-4) !important;
+  --color-background-menu-option-hover: var(--active) !important;
+  --color-background-commandbar: var(--bg-4) !important;
+  --color-background-commandbar-opaque: var(--bg-4) !important;
+  --color-background-commandbar-mode: var(--bg-3) !important;
+  --color-background-commandbar-command-highlighted: var(--active) !important;
+  --color-background-emoji-mart: var(--bg-4) !important;
+  --color-background-select: var(--bg-3) !important;
+  --color-background-tag: var(--active) !important;
+  --color-background-kbd: var(--active) !important;
+
+  --color-background-button-primary: var(--bg-2) !important;
+  --color-background-button-primary-active: var(--bg-1) !important;
+  --color-background-button-secondary: var(--bg-2) !important;
+  --color-background-button-secondary-active: var(--bg-1) !important;
+  --color-background-button-translucent: var(--hover) !important;
+  --color-background-button-translucent-active: var(--active) !important;
+
+  --color-background-sidebar-thread-focus: var(--hover) !important;
+  --color-background-sidebar-thread-selected: var(--active) !important;
+  --color-background-sidebar-thread-selected-unfocused: var(--active) !important;
+  --color-background-selected-primary: var(--active) !important;
+  --color-background-selected-secondary: var(--active) !important;
+  --color-background-selected: var(--active) !important;
+
+  --color-background-message-active: var(--hover) !important;
+  --color-background-message-bubble-received: transparent !important;
+  --color-background-message-bubble-sent: transparent !important;
+  --color-background-message-bubble-linked: var(--hover) !important;
+  --bubble-out-bg: transparent !important;
+  --bubble-out-fg: var(--text-2) !important;
+  --bubble-out-quote-fg: var(--text-4) !important;
+  --linked-message-bg: var(--hover) !important;
+  --color-highlight-reaction: var(--active) !important;
+
+  --color-surface: var(--bg-4) !important;
+  --color-surface-dim: var(--bg-4) !important;
+  --color-surface-bright: var(--bg-3) !important;
+  --color-on-surface: var(--text-3) !important;
+  --color-on-surface-variant: var(--text-4) !important;
+  --color-primary-container: var(--bg-3) !important;
+  --color-on-primary-container: var(--accent-text) !important;
+  --color-secondary-container: var(--bg-3) !important;
+  --color-on-secondary-container: var(--text-3) !important;
+  --color-tertiary-container: var(--bg-2) !important;
+  --color-on-tertiary-container: var(--text-3) !important;
+  --color-glass-surface: var(--bg-4) !important;
+  --color-glass-container: var(--bg-3) !important;
+  --color-outline: var(--tui-border) !important;
+  --color-outline-variant: var(--tui-border) !important;
+  --color-backing-shade: transparent !important;
+
+  --color-border-neutrals: var(--tui-border) !important;
+  --color-border-neutrals-strong: var(--tui-border) !important;
+  --color-border-neutrals-weak: var(--active) !important;
+  --color-border-input: var(--tui-border) !important;
+  --color-border-input-active: var(--accent) !important;
+  --color-border-translucent: var(--active) !important;
+  --color-border-translucent-strong: var(--tui-border) !important;
+  --color-border-translucent-weak: var(--hover) !important;
+
+  --color-text-neutrals: var(--text-3) !important;
+  --color-text-neutrals-weak: var(--text-4) !important;
+  --color-text-neutrals-subtle: var(--text-5) !important;
+  --color-text-primary: var(--text-3) !important;
+  --color-text-secondary: var(--text-4) !important;
+  --color-text-tertiary: var(--text-5) !important;
+  --color-text-translucent: var(--text-3) !important;
+  --color-text-translucent-weak: var(--text-4) !important;
+  --color-text-translucent-subtle: var(--text-5) !important;
+  --color-icon-neutrals: var(--text-4) !important;
+  --color-icon-neutrals-strong: var(--text-2) !important;
+  --color-icon-neutrals-weak: var(--text-4) !important;
+  --color-icon-neutrals-subtle: var(--text-5) !important;
+  --color-icon-translucent: var(--text-4) !important;
+  --color-icon-translucent-strong: var(--text-2) !important;
+  --color-icon-translucent-weak: var(--text-5) !important;
+  --color-text-on-accent: var(--bg-4) !important;
+
+  --appearance-color-bg-primary: var(--bg-4) !important;
+  --appearance-color-bg-primary-elevated: var(--bg-3) !important;
+  --appearance-color-bg-secondary: var(--bg-3) !important;
+  --appearance-color-bg-secondary-elevated: var(--bg-2) !important;
+  --appearance-color-bg-fill-main: var(--accent) !important;
+  --appearance-color-text-main: var(--accent-text) !important;
+  --appearance-color-text-on-main: var(--bg-4) !important;
+  --appearance-color-text-primary: var(--text-3) !important;
+  --appearance-color-text-secondary: var(--text-4) !important;
+  --appearance-color-text-tertiary: var(--text-5) !important;
+  --appearance-color-border-secondary: var(--active) !important;
+  --appearance-color-border-tertiary: var(--tui-border) !important;
+
+  --chat-view-style-surface-text-link: var(--accent-text) !important;
+  --chat-view-style-bubble-in-content-link: var(--accent-text) !important;
+  --chat-view-style-bubble-out-content-link: var(--accent-text) !important;
+
+  /* Beeper's built-in blues, turned grey */
+  --color-base-system-blue-80: #9a9a9a !important;
+  --color-base-system-blue-90: #ffffff !important;
+  --color-base-system-blue-100: #f2f2f2 !important;
+  --color-base-system-blue-110: #d6d6d6 !important;
+  --palette-blueribbon-25: #fff !important;
+  --palette-blueribbon-50: #f2f2f2 !important;
+  --palette-blueribbon-100: #e6e6e6 !important;
+  --palette-blueribbon-200: #d6d6d6 !important;
+  --palette-blueribbon-300: #c4c4c4 !important;
+  --palette-blueribbon-400: #b0b0b0 !important;
+  --palette-blueribbon-500: #9a9a9a !important;
+  --palette-blueribbon-600: #808080 !important;
+  --palette-blueribbon-700: #6a6a6a !important;
+  --palette-blueribbon-800: #505050 !important;
+  --palette-blueribbon-900: #3a3a3a !important;
+  --palette-blueribbon-950: #2e2e2e !important;
+  --palette-blueribbon-975: #242424 !important;
+
+  --error-color: var(--red) !important;
+  --warning-color: var(--yellow) !important;
+  --success-color: var(--green) !important;
+  --caret-color: var(--accent) !important;
+  --compose-message-accent: var(--text-4) !important;
+  --color-background-scrollbar: var(--active) !important;
+  --color-background-scrollbar-hover: var(--accent) !important;
+}
+
+/* ──────────────────────────── base look ──────────────────────────── */
+
+html,
+html:root body,
+html:root body.theme-monochrome,
+html:root body.theme-rich {
+  background: var(--tui-window) !important;
+}
+
+html:root body,
+button,
+input,
+textarea,
+[contenteditable="true"] {
+  font-family: var(--tui-font) !important;
+  letter-spacing: var(--tui-letter-spacing);
+}
+
+/* no rounded corners anywhere, avatars included */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-4);
+}
+
+/* clear every layer between the window and the panels */
+#root,
+#app,
+body > div:has(.right-wrapper),
+.home,
+.panes,
+.left,
+.right,
+.subheader-content,
+.conversation,
+.messages-list-scrolling-container,
+.threads-list-container,
+.filters-pane-list,
+.left-pane-header,
+.compose-message-container {
+  background: transparent !important;
+}
+
+.left,
+.right {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* ───────────────────────────── panels ────────────────────────────── */
+
+/* The frame and its label are drawn inside each panel's padding, so they
+ * can't be clipped. The mask cuts the gap in the line for the label. */
+
+.account-switcher,
+.threads,
+.right-wrapper,
+.ComposeMessage-module__wrapper {
+  position: relative !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: var(--tui-pad-top) var(--tui-pad) var(--tui-pad) !important;
+}
+
+.account-switcher,
+.threads,
+.right-wrapper {
+  background: linear-gradient(var(--tui-panel) 0 0) no-repeat
+    var(--tui-inset) var(--tui-frame-top) /
+    calc(100% - 2 * var(--tui-inset))
+    calc(100% - var(--tui-frame-top) - var(--tui-inset)) !important;
+}
+
+.ComposeMessage-module__wrapper {
+  background: transparent !important;
+  padding: var(--tui-pad-top) 14px 12px !important;
+}
+
+.account-switcher::before,
+.threads::before,
+.right-wrapper::before,
+.ComposeMessage-module__wrapper::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: var(--tui-frame-top) var(--tui-inset) var(--tui-inset) !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 60 !important;
+  pointer-events: none !important;
+  background: none !important;
+  border: var(--tui-border-width) solid var(--tui-border) !important;
+  transition: border-color 0.2s ease;
+  font: 500 var(--tui-label-size) / 1 var(--tui-font) !important;
+  letter-spacing: 0 !important;
+  mask:
+    linear-gradient(#000 0 0) border-box,
+    linear-gradient(#000 0 0) 6px 0 /
+      calc(var(--tui-label-len) * 1ch + 8px) var(--tui-border-width)
+      no-repeat border-box !important;
+  mask-composite: exclude !important;
+}
+
+.account-switcher::after,
+.threads::after,
+.right-wrapper::after,
+.ComposeMessage-module__wrapper::after {
+  content: var(--tui-label) !important;
+  display: block !important;
+  position: absolute !important;
+  inset: calc(var(--tui-frame-top) + var(--tui-border-width) / 2 - var(--tui-label-size) / 2)
+    auto auto calc(var(--tui-inset) + 10px) !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 61 !important;
+  pointer-events: none !important;
+  background: none !important;
+  border: 0 !important;
+  color: var(--text-4) !important;
+  transition: color 0.2s ease;
+  font: 500 var(--tui-label-size) / 1 var(--tui-font) !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* label text, and its length in characters */
+.account-switcher {
+  --tui-label: "nav";
+  --tui-label-len: 3;
+}
+.threads {
+  --tui-label: "chats";
+  --tui-label-len: 5;
+}
+.right-wrapper {
+  --tui-label: "chat";
+  --tui-label-len: 4;
+}
+.right-wrapper:has(.right-prefs) {
+  --tui-label: "settings";
+  --tui-label-len: 8;
+}
+.ComposeMessage-module__wrapper {
+  --tui-label: "input";
+  --tui-label-len: 5;
+}
+
+.account-switcher:hover::before,
+.threads:hover::before,
+.right-wrapper:hover::before,
+.ComposeMessage-module__wrapper:hover::before,
+.ComposeMessage-module__wrapper:focus-within::before {
+  border-color: var(--tui-border-hover) !important;
+}
+
+.account-switcher:hover::after,
+.threads:hover::after,
+.right-wrapper:hover::after,
+.ComposeMessage-module__wrapper:hover::after,
+.ComposeMessage-module__wrapper:focus-within::after {
+  color: var(--accent-text) !important;
+}
+
+/* Beeper insets the chat pane itself; the panel does that here */
+.right-wrapper {
+  --frame-gap: 0px !important;
+  --frame-gap-double: 0px !important;
+}
+
+html:root body {
+  --account-switcher-width: 64px;
+}
+
+/* ─────────────────────────────── nav ─────────────────────────────── */
+
+.sidebar-button,
+.sidebar-button button {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.sidebar-button button:hover {
+  background: var(--hover) !important;
+}
+
+.sidebar-button.selected button {
+  background: var(--active) !important;
+  box-shadow: inset 2px 0 var(--accent) !important;
+}
+
+/* ───────────────────────────── chat list ─────────────────────────── */
+
+.ThreadListItem-module__wrapper,
+.PinnedThreadListItem-module__wrapper {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.ThreadListItem-module__wrapper::before,
+.PinnedThreadListItem-module__wrapper::before,
+.sidebar-thread section::after {
+  display: none !important;
+}
+
+.ThreadListItem-module__wrapper:hover,
+.PinnedThreadListItem-module__wrapper:hover {
+  background: var(--hover) !important;
+}
+
+.ThreadListItem-module__wrapper.ThreadListItem-module__isSelected,
+.PinnedThreadListItem-module__wrapper.PinnedThreadListItem-module__isSelected {
+  background: var(--active) !important;
+  box-shadow: inset 2px 0 var(--accent) !important;
+}
+
+.ThreadListItem-module__title,
+.PinnedThreadListItem-module__title {
+  color: var(--text-4) !important;
+  font-size: var(--tui-font-size) !important;
+  font-weight: 500 !important;
+}
+
+.ThreadListItem-module__isUnread .ThreadListItem-module__title,
+.ThreadListItem-module__isSelected .ThreadListItem-module__title {
+  color: var(--text-1) !important;
+}
+
+.ThreadListItem-module__preview,
+.ThreadListItem-module__body {
+  color: var(--text-5) !important;
+  font-size: calc(var(--tui-font-size) - 1px) !important;
+}
+
+.ThreadListItem-module__timestamp,
+.ThreadListItem-module__timestamp time {
+  color: var(--text-5) !important;
+  font-size: calc(var(--tui-font-size) - 2px) !important;
+}
+
+/* unread count as [3] */
+.ThreadListItem-module__unreadCount {
+  width: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--accent-text) !important;
+  font-size: calc(var(--tui-font-size) - 1px) !important;
+  font-weight: 700 !important;
+}
+.ThreadListItem-module__unreadCount:not(:empty)::before {
+  content: "[";
+}
+.ThreadListItem-module__unreadCount:not(:empty)::after {
+  content: "]";
+}
+
+/* ──────────────────────────── chat header ────────────────────────── */
+
+/* Messages scroll underneath this bar, so it can't be clear.
+ * Its position is left alone on purpose: Beeper sets that itself. */
+.right-pane-header.right-pane-header-thread {
+  background: var(--tui-panel) !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--tui-border) !important;
+  box-shadow: none !important;
+}
+
+/* avatar and name on one line instead of a floating pill */
+.right-pane-header .thread-header-left .thread-header-card {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  height: var(--header-height) !important;
+}
+
+.right-pane-header .thread-header-left .thread-header-avatar {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.right-pane-header .thread-header-avatar > *,
+.right-pane-header
+  .thread-header-avatar
+  :is(.participant-img, .participant-wrapper, .participant-avatar, .GroupAvatar-module__wrapper) {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.right-pane-header .thread-header-left .thread-header-info {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+}
+
+.thread-header .thread-header-name,
+.thread-header .thread-title-top {
+  color: var(--text-1) !important;
+  font-size: var(--tui-font-size) !important;
+  font-weight: 700 !important;
+}
+
+/* ───────────────────────────── messages ──────────────────────────── */
+
+/* no bubbles: a line on the sender's side, white for yours */
+.message-container .message-contents {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-left: 2px solid var(--tui-border) !important;
+  padding: 2px 10px !important;
+}
+
+.message-container.is-sender .message-contents {
+  border-left: 0 !important;
+  border-right: 2px solid var(--accent) !important;
+}
+
+.message-container .message-contents,
+.message-container .message-text,
+.message-container .message-text-container {
+  color: var(--text-3) !important;
+  font-size: var(--tui-font-size);
+}
+
+.message-container.is-sender .message-contents,
+.message-container.is-sender .message-text,
+.message-container.is-sender .message-text-container {
+  color: var(--text-2) !important;
+}
+
+.message-container:hover {
+  background: var(--hover) !important;
+}
+
+.message-container.is-selected {
+  background: var(--active) !important;
+}
+
+.message-container .message-contents a,
+.mention,
+.user-mention,
+.mention-hover-card-trigger {
+  color: var(--accent-text) !important;
+}
+
+.highlighted-mention {
+  background: var(--accent) !important;
+  color: var(--bg-4) !important;
+}
+
+.MessageSender-module__senderName {
+  font-weight: 700 !important;
+}
+
+.message .timestamp,
+.MessageReadableMetadata-module__readableMetadata {
+  color: var(--text-5) !important;
+}
+
+/* replies */
+.LinkedMessage-module__linkedMessageContent,
+.linked-message-content {
+  background: var(--hover) !important;
+  color: var(--text-4) !important;
+  box-shadow: none !important;
+}
+
+.BrandReplyLineSegment-module__container {
+  color: var(--tui-border) !important;
+}
+
+/* reactions */
+.message-reactions.bubble > .message-reaction-container {
+  background: var(--bg-3) !important;
+  border: 1px solid var(--tui-border) !important;
+  box-shadow: none !important;
+}
+
+/* dates */
+.date div {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-5) !important;
+}
+.sticky-date-slider .date div {
+  background: var(--bg-4) !important;
+}
+
+/* code */
+.message-container :is(pre, code) {
+  font-family: var(--tui-font) !important;
+  background: var(--hover) !important;
+}
+
+/* ───────────────────────────── composer ──────────────────────────── */
+
+.ComposeMessage-module__input,
+.ComposeMessage-module__messageInputContainer {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--text-2) !important;
+}
+
+.ProseMirror {
+  font-family: var(--tui-font) !important;
+  font-size: var(--tui-font-size) !important;
+  caret-color: var(--accent) !important;
+}
+
+.BrandSendButton-module__container {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--accent-text) !important;
+}
+.BrandSendButton-module__container:disabled {
+  color: var(--text-5) !important;
+}
+
+/* ─────────────────── menus, popups, small controls ───────────────── */
+
+[role="menu"],
+[role="dialog"],
+[class*="ContextMenu"],
+[class*="Popover"] {
+  background-color: var(--bg-4) !important;
+  border: 1px solid var(--tui-border) !important;
+  box-shadow: none !important;
+}
+
+[role="menuitem"]:hover {
+  background: var(--active) !important;
+  color: var(--text-1) !important;
+}
+
+.ScrollToBottom-module__scrollToBottom {
+  background: var(--bg-3) !important;
+  border: 1px solid var(--tui-border) !important;
+  box-shadow: none !important;
+  color: var(--text-3) !important;
+}
+
+.ThreadedRepliesPane-module__pane {
+  background: transparent !important;
+  border-left: 1px solid var(--tui-border) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--active);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ────────────────────────────── fixes ────────────────────────────── */
+
+/* text buttons in the chat list, such as the recovery key one: Beeper
+ * writes white text on its accent color, which is white here */
+.threads
+  :is(button, [role="button"]):not(:has(svg, img)):not([class*="ThreadListItem"]):not(
+    [class*="ThreadListItem"] *
+  ):not(.left-pane-header *) {
+  background: var(--bg-2) !important;
+  border: 1px solid var(--tui-border) !important;
+  color: var(--text-1) !important;
+}
+.threads
+  :is(button, [role="button"]):not(:has(svg, img)):not([class*="ThreadListItem"]):not(
+    [class*="ThreadListItem"] *
+  ):not(.left-pane-header *):hover {
+  background: var(--bg-1) !important;
+  border-color: var(--tui-border-hover) !important;
+}
+
+/* one frame around the input instead of a box in a box */
+.ComposeMessage-module__wrapper
+  :is(
+    .ComposeMessage-module__row,
+    .ComposeMessage-module__textArea,
+    .ComposeMessage-module__input,
+    .ComposeMessage-module__messageInputContainer,
+    .mx_BasicMessageComposer,
+    #message-input,
+    .ProseMirror
+  ) {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.ComposeMessage-module__wrapper button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ComposeMessage-module__wrapper button:hover {
+  background: var(--active) !important;
+}
+
+/* no second line under the top of the chat frame */
+.right,
+.right-wrapper > *,
+.right-pane-header,
+.subheader-content,
+.conversation {
+  border-top: 0 !important;
+  outline: 0 !important;
+}
+
+/* Beeper fades these on top of their color */
+.ThreadListItem-module__preview,
+.ThreadListItem-module__body,
+.ThreadListItem-module__timestamp,
+.ThreadListItem-module__timestamp time,
+.message .timestamp,
+.MessageReadableMetadata-module__readableMetadata {
+  opacity: 1 !important;
+}
+
+/* quoted messages: a line on the left, like messages */
+.LinkedMessage-module__linkedMessageContent,
+.linked-message-content {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 2px dashed var(--bg-1) !important;
+}
