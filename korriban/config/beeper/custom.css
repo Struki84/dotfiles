@@ -20,9 +20,9 @@ html:root {
 
   /* Solid on purpose: Beeper can't open a see-through window, so Hyprland
      fades the whole window. The colors below are picked so that, faded to
-     0.75, they look like the ones in the Vesktop theme. */
+     0.75, they look like the Vesktop theme at the same opacity. */
   --tui-window: #2a2e33;     /* under and between the panels: the blurred wallpaper's color */
-  --tui-panel: #08090a;      /* inside the panels */
+  --tui-panel: #000000;      /* inside the panels */
 
   /* panels */
   --tui-border-width: 2px;
@@ -56,7 +56,7 @@ html:root {
   --yellow: #d6d6d6;
 
   /* borders */
-  --tui-border: #292929;
+  --tui-border: #202020;
   --tui-border-hover: #ffffff;
 
   /* derived, no need to edit */
