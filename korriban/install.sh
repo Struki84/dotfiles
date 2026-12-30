@@ -30,7 +30,7 @@ omarchy pkg add \
 # if it fails to build, that's an upstream source issue, not the script.
 # thunderbird-bin \
 omarchy pkg aur add \
-  ferdium-bin \
+  beeper-bin \
   notion-app-electron \
   xmind \
   rslsync \
